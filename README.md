@@ -4,10 +4,19 @@ Application web qui suit **en direct** le championnat du monde **MotoGP, Moto2 e
 
 Conçue pour **Cloudflare Pages** : les dossiers `functions/` deviennent automatiquement de petites fonctions serveur qui interrogent les données MotoGP en temps réel. Aucun serveur à gérer, aucun build, plan gratuit suffisant.
 
+## 🏆 Onglet Résultats
+
+Tous les Grands Prix disputés de la saison, du plus récent au plus ancien, pour MotoGP, Moto2 et Moto3 :
+- le vainqueur de chaque GP, et un résumé de la saison (GP disputés, nombre de vainqueurs différents, pilotes les plus victorieux)
+- en touchant un GP : le **classement complet de la course** (temps, écarts, points, abandons), du **sprint** et des **qualifications**
+- un **sélecteur de saison** pour remonter les années précédentes
+
+Les résultats d'un GP terminé sont gardés en cache 24 h côté Cloudflare.
+
 ## 📱 Sur téléphone
 
 Le site se transforme en vraie appli mobile :
-- **barre de navigation en bas** : Accueil · Classement · Calendrier · Actu (pastille rouge quand une session est en direct, compteur de nouveautés sur Actu)
+- **barre de navigation en bas** : Accueil · Classement · Résultats · Calendrier · Actu (pastille rouge quand une session est en direct, compteur de nouveautés sur Actu)
 - **tirer vers le bas** en haut de page pour actualiser
 - **glisser à gauche / droite** sur le classement pour passer MotoGP → Moto2 → Moto3
 - **toucher un pilote** pour voir son équipe, sa moto et ses écarts
@@ -56,7 +65,7 @@ Ouvre `https://<ton-site>/api/data` : tu dois voir du JSON avec la saison en cou
 index.html, style.css, app.js     le site
 worker.js                         point d'entrée Cloudflare Workers
 functions/api/*.js                mêmes routes pour Cloudflare Pages
-lib/handlers.js                   GET /api/data et /api/live
+lib/handlers.js                   GET /api/data, /api/live, /api/season, /api/event
 lib/motogp.js                     récupération et mise en forme des données
 lib/cache.js                      cache Cloudflare + dernière version valide (24 h)
 data/data.json                    copie de secours (classement final 2026 + calendrier 2027)

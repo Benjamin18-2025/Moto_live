@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T12:42:01.012Z",
+ "updatedAt": "2026-12-03T13:31:04.277Z",
  "source": "seed",
  "season": {
   "year": 2026,
@@ -468,12 +468,141 @@
    "lastRace": null
   },
   "Moto2": {
-   "standings": [],
-   "lastRace": null
+   "standings": [
+    {
+     "pos": 1,
+     "name": "Manuel Gonzalez",
+     "number": 18,
+     "country": "ES",
+     "team": "Liqui Moly Dynavolt Intact GP",
+     "bike": "Kalex",
+     "points": 297.5
+    },
+    {
+     "pos": 2,
+     "name": "Izan Guevara",
+     "number": null,
+     "country": "ES",
+     "team": "Blu Cru Pramac Yamaha Moto2",
+     "bike": "Boscoscuro",
+     "points": 295
+    },
+    {
+     "pos": 3,
+     "name": "Ivan Ortola",
+     "number": null,
+     "country": "ES",
+     "team": "QJMotor - MSI",
+     "bike": "Kalex",
+     "points": 230.5
+    }
+   ],
+   "lastRace": {
+    "id": "seed-m2-val26",
+    "name": "Grand Prix de Valence",
+    "circuit": "Circuit Ricardo Tormo",
+    "country": "ES",
+    "date": "2026-11-29T11:15:00Z",
+    "podium": [
+     {
+      "pos": 1,
+      "name": "Senna Agius",
+      "number": 81,
+      "country": "AU",
+      "team": "Liqui Moly Dynavolt Intact GP",
+      "time": "34'09.493"
+     },
+     {
+      "pos": 2,
+      "name": "Alex Escrig",
+      "number": null,
+      "country": "ES",
+      "team": "Klint Racing Team",
+      "time": "+2.157"
+     },
+     {
+      "pos": 3,
+      "name": "Collin Veijer",
+      "number": null,
+      "country": "NL",
+      "team": "Red Bull KTM Ajo",
+      "time": "+4.908"
+     }
+    ]
+   }
   },
   "Moto3": {
-   "standings": [],
-   "lastRace": null
+   "standings": [
+    {
+     "pos": 1,
+     "name": "Maximo Quiles",
+     "number": null,
+     "country": "ES",
+     "team": "CFMoto Gaviota Aspar Team",
+     "bike": "KTM",
+     "points": 433
+    },
+    {
+     "pos": 2,
+     "name": "David Almansa",
+     "number": 22,
+     "country": "ES",
+     "team": "Liqui Moly Dynavolt Intact GP",
+     "bike": "KTM",
+     "points": 291
+    },
+    {
+     "pos": 3,
+     "name": "Alvaro Carpe",
+     "number": 83,
+     "country": "ES",
+     "team": "Red Bull KTM Ajo",
+     "bike": "KTM",
+     "points": 244
+    },
+    {
+     "pos": 4,
+     "name": "Brian Uriarte",
+     "number": null,
+     "country": "ES",
+     "team": "Red Bull KTM Ajo",
+     "bike": "KTM",
+     "points": 230
+    }
+   ],
+   "lastRace": {
+    "id": "seed-m3-val26",
+    "name": "Grand Prix de Valence",
+    "circuit": "Circuit Ricardo Tormo",
+    "country": "ES",
+    "date": "2026-11-29T10:00:00Z",
+    "podium": [
+     {
+      "pos": 1,
+      "name": "David Almansa",
+      "number": 22,
+      "country": "ES",
+      "team": "Liqui Moly Dynavolt Intact GP",
+      "time": "32'36.808"
+     },
+     {
+      "pos": 2,
+      "name": "Alvaro Carpe",
+      "number": 83,
+      "country": "ES",
+      "team": "Red Bull KTM Ajo",
+      "time": "+0.337"
+     },
+     {
+      "pos": 3,
+      "name": "Maximo Quiles",
+      "number": null,
+      "country": "ES",
+      "team": "CFMoto Gaviota Aspar Team",
+      "time": "+0.386"
+     }
+    ]
+   }
   }
  },
  "live": {
@@ -487,6 +616,22 @@
    "category": "MotoGP",
    "title": "Aprilia sacré chez les constructeurs",
    "text": "Aprilia remporte le titre constructeurs 2026, en plus du titre équipes décroché à Portimão."
+  },
+  {
+   "id": "seed-m3champ",
+   "ts": "2026-11-29T11:00:00Z",
+   "type": "champion",
+   "category": "Moto3",
+   "title": "Máximo Quiles champion du monde Moto3 2026",
+   "text": "Saison record conclue avec 433 points et un podium à Valence."
+  },
+  {
+   "id": "seed-m2champ",
+   "ts": "2026-11-29T12:00:00Z",
+   "type": "champion",
+   "category": "Moto2",
+   "title": "Manuel González champion du monde Moto2 2026",
+   "text": "Titre décroché à Valence avec 2,5 points d'avance sur Izan Guevara, le plus petit écart de l'histoire de la Moto2."
   },
   {
    "id": "seed-p2",

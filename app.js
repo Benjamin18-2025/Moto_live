@@ -65,7 +65,8 @@
     const t0 = performance.now();
     const step = (t) => {
       const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-      el.textContent = Math.round(from + (to - from) * e);
+      const v = from + (to - from) * e;
+      el.textContent = Number.isInteger(to) ? Math.round(v) : (k < 1 ? v.toFixed(1) : String(to));
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -263,9 +264,9 @@
     $("#heroNum").textContent = lead?.number ?? (lead ? initials(lead.name) : "");
     $("#heroMeta").innerHTML = lead
       ? `<span class="pill">${flag(lead.country)} ${esc(lead.country)}</span><span class="pill" style="border-color:${makerColor(lead.bike)}">${esc(lead.bike)}</span><span>${esc(lead.team)}</span>`
-      : `<span>Lance le workflow GitHub Actions pour récupérer les données.</span>`;
+      : `<span>Classement ${esc(state.cat)} pas encore disponible : il s'affichera dès que la source le publie.</span>`;
     countTo($("#statPts"), lead?.points || 0);
-    countTo($("#statGap"), lead && st[1] ? lead.points - st[1].points : 0);
+    countTo($("#statGap"), lead && st[1] ? +(lead.points - st[1].points).toFixed(1) : 0);
     countTo($("#statRiders"), st.length);
   }
 
@@ -333,7 +334,7 @@
     $("#moreBtn").style.display = q || all.length <= TOP_N ? "none" : "";
     $("#moreBtn").textContent = state.showAll ? "Réduire" : `Voir tout le classement (${all.length})`;
 
-    if (!all.length) { list.innerHTML = `<li class="empty">Pas encore de classement ${esc(state.cat)}.<br/>Il apparaîtra automatiquement après la prochaine synchronisation.</li>`; return; }
+    if (!all.length) { list.innerHTML = `<li class="empty">Pas encore de classement ${esc(state.cat)} ${state.mode === "live" ? "publié pour cette saison" : "dans la copie de secours"}.<br/>Il apparaîtra automatiquement dès qu'il sera disponible.</li>`; return; }
 
     const oldRects = new Map($$(".row", list).map((el) => [el.dataset.key, el.getBoundingClientRect()]));
     const oldPrev = new Map((prev?.categories?.[state.cat]?.standings || []).map((r) => [r.name, r]));
@@ -344,7 +345,7 @@
       const mk = makerColor(r.bike);
       const old = oldPrev.get(r.name);
       const changed = prev && old && (old.points !== r.points || old.pos !== r.pos);
-      const gap = all[0] && r !== all[0] ? `-${all[0].points - r.points}` : "LEADER";
+      const gap = all[0] && r !== all[0] ? `-${+(all[0].points - r.points).toFixed(1)}` : "LEADER";
       const idx = all.indexOf(r), ahead = all[idx - 1], behind = all[idx + 1];
       return `<li class="row p${r.pos} ${changed ? "changed" : ""} ${state.open.has(r.name) ? "open" : ""}" data-key="${esc(r.name)}" style="--mk:${mk};animation-delay:${state.first || !oldRects.size ? i * 45 : 0}ms">
         <span class="bar" data-w="${(r.points / max) * 100}"></span>
@@ -510,7 +511,7 @@
       state.cat = t.dataset.cat; state.showAll = false;
       moveInk();
       $("#standings").innerHTML = "";
-      if (state.data) { renderHero(); renderStandings(); renderPodium(); renderMakers(); }
+      if (state.data) { renderHero(); renderStandings(); renderPodium(); renderMakers(); renderResults(); }
     }));
     addEventListener("resize", moveInk);
     document.fonts?.ready.then(moveInk);
@@ -523,6 +524,161 @@
     $$("main > section, main > .grid, main > nav").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
   }
 
+  /* ═══ RÉSULTATS DES GP PASSÉS ════════════════════════════
+     /api/season → liste des GP ; /api/event → classements.
+     Les vainqueurs se chargent au fil du défilement (3 à la fois). */
+  const R = { season: null, year: "", cache: new Map(), pending: new Map(), open: new Set(), sub: {}, queue: [], active: 0, io: null, error: "" };
+  const evKey = (id) => `${id}|${R.season?.categories?.[state.cat] || ""}`;
+
+  async function ensureResults() {
+    if (R.season || R.loading) return;
+    await loadSeason("");
+  }
+  async function loadSeason(year) {
+    R.loading = true; R.error = "";
+    $("#results").innerHTML = `<div class="empty">Chargement des Grands Prix…</div>`;
+    try {
+      let season = await getJSON(`/api/season${year ? `?year=${year}` : ""}`);
+      if (season.error) throw new Error(season.error);
+      // Début de saison sans course encore disputée → saison précédente
+      if (!year && !season.events.some((e) => e.finished)) {
+        const prevYear = season.years.find((y) => y < season.year);
+        if (prevYear) { const p = await getJSON(`/api/season?year=${prevYear}`).catch(() => null); if (p && !p.error) season = p; }
+      }
+      R.season = season; R.year = season.year;
+    } catch (e) {
+      R.error = state.mode === "live" ? "Impossible de charger les résultats pour le moment." : "Les résultats détaillés sont disponibles quand le site tourne sur Cloudflare (mode en direct).";
+    }
+    R.loading = false;
+    renderResults();
+  }
+
+  function renderResults() {
+    const box = $("#results");
+    if (!box) return;
+    if (R.error) { box.innerHTML = `<div class="empty">${esc(R.error)}</div>`; $("#resSummary").innerHTML = ""; return; }
+    if (!R.season) return;
+    const sel = $("#seasonSel");
+    const opts = R.season.years.slice(0, 25).map((y) => `<option value="${y}" ${y === R.year ? "selected" : ""}>${y}</option>`).join("");
+    if (sel.innerHTML !== opts) sel.innerHTML = opts;
+    if (!R.season.categories[state.cat]) { box.innerHTML = `<div class="empty">Pas de catégorie ${esc(state.cat)} en ${R.year}.</div>`; $("#resSummary").innerHTML = ""; return; }
+    const evs = R.season.events.filter((e) => e.finished).reverse();
+    if (!evs.length) { box.innerHTML = `<div class="empty">Aucun Grand Prix disputé en ${R.year} pour l'instant.</div>`; $("#resSummary").innerHTML = ""; return; }
+    const f = (x) => { const d = new Date(x); return isNaN(d) ? "" : " · " + d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }); };
+    box.innerHTML = evs.map((e, i) => `
+      <article class="ev ${R.open.has(evKey(e.id)) ? "open" : ""}" data-id="${esc(e.id)}" style="animation-delay:${Math.min(i, 10) * 35}ms">
+        <button class="ev-head" aria-expanded="${R.open.has(evKey(e.id))}">
+          <span class="ev-r">R<b>${String(e.round).padStart(2, "0")}</b></span>
+          <span class="ev-fl">${flag(e.country)}</span>
+          <span class="ev-n"><div class="t">${esc(e.name)}</div><div class="c">${esc(e.circuit)}${f(e.dateEnd)}</div></span>
+          <span class="ev-w">${winnerHTML(e.id)}</span>
+          <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div class="ev-body">${R.open.has(evKey(e.id)) ? bodyHTML(e.id) : ""}</div>
+      </article>`).join("");
+    renderSummary();
+    // chargement progressif des vainqueurs
+    R.io?.disconnect();
+    R.io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { R.io.unobserve(en.target); fetchEvent(en.target.dataset.id); } }), { rootMargin: "300px" });
+    $$(".ev", box).forEach((el) => { if (!R.cache.has(evKey(el.dataset.id))) R.io.observe(el); });
+  }
+
+  function winnerHTML(id) {
+    const d = R.cache.get(evKey(id));
+    if (!d) return `<span class="skel"></span>`;
+    const w = d.sessions?.race?.rows?.[0];
+    if (!w) return `<span class="none">Pas de course</span>`;
+    return `<span class="badge" style="--mk:${makerColor(w.bike || w.team)}">${esc(w.number ?? initials(w.name))}</span>
+      <span class="wn"><small>🏆 VAINQUEUR</small><b>${flag(w.country)} ${esc(splitName(w.name).last)}</b></span>`;
+  }
+
+  const SUB = { race: "Course", sprint: "Sprint", qualifying: "Qualifs" };
+  function bodyHTML(id) {
+    const k = evKey(id), d = R.cache.get(k);
+    if (!d) return `<div class="empty">Chargement du classement…</div>`;
+    const avail = Object.keys(SUB).filter((x) => d.sessions?.[x]);
+    if (!avail.length) return `<div class="empty">Pas de résultats publiés pour ce GP.</div>`;
+    const cur = avail.includes(R.sub[k]) ? R.sub[k] : avail[0];
+    const rows = d.sessions[cur].rows;
+    const finishers = rows.filter((r) => !r.status), dnf = rows.filter((r) => r.status);
+    const row = (r) => {
+      const { first, last } = splitName(r.name);
+      const t = r.status ? "Abandon" : r.pos === 1 ? (r.time || "") : (r.gap || r.time || "");
+      return `<li class="rr p${r.pos} ${r.status ? "dnf" : ""}" style="--mk:${makerColor(r.bike || r.team)}">
+        <span class="rp">${r.pos ?? "–"}</span><span class="rn">${esc(r.number ?? "")}</span>
+        <span class="rw"><b>${flag(r.country)} ${esc(first)} <span>${esc(last)}</span></b><small>${esc(r.team)}${r.bike ? " · " + esc(r.bike) : ""}</small></span>
+        <span class="rt">${esc(t)}</span><span class="rpts">${cur === "qualifying" || !r.points ? "" : "+" + r.points}</span>
+      </li>`;
+    };
+    return `<div class="subtabs">${avail.map((x) => `<button class="subtab ${x === cur ? "on" : ""}" data-sub="${x}">${SUB[x]}</button>`).join("")}</div>
+      <ol class="res-table">${finishers.map(row).join("")}${dnf.map(row).join("")}</ol>
+      ${cur === "qualifying" ? `<div class="res-note">Grille de départ · temps de la dernière séance qualificative</div>` : ""}`;
+  }
+
+  function renderSummary() {
+    const wins = {};
+    let done = 0;
+    for (const e of R.season.events.filter((x) => x.finished)) {
+      const w = R.cache.get(evKey(e.id))?.sessions?.race?.rows?.[0];
+      if (w) { wins[w.name] = (wins[w.name] || 0) + 1; done++; }
+    }
+    const top = Object.entries(wins).sort((a, b) => b[1] - a[1]);
+    const total = R.season.events.filter((x) => x.finished).length;
+    $("#resSummary").innerHTML = `<span class="chip">🏁 <b>${total}</b> GP disputés</span>` +
+      (top.length ? `<span class="chip">👥 <b>${top.length}</b> vainqueurs différents${done < total ? "…" : ""}</span>` : "") +
+      top.slice(0, 4).map(([n, c], i) => `<span class="chip ${i === 0 ? "lead" : ""}">🏆 ${esc(splitName(n).last)} <b>${c}</b></span>`).join("");
+  }
+
+  function fetchEvent(id) {
+    const k = evKey(id);
+    if (R.cache.has(k) || R.pending.has(k)) return R.pending.get(k);
+    const p = new Promise((resolve) => R.queue.push({ k, id, resolve }));
+    R.pending.set(k, p);
+    pump();
+    return p;
+  }
+  function pump() {
+    while (R.active < 3 && R.queue.length) {
+      const job = R.queue.shift(); R.active++;
+      const cat = job.k.split("|")[1];
+      getJSON(`/api/event?id=${encodeURIComponent(job.id)}&cat=${encodeURIComponent(cat)}`)
+        .then((d) => { if (!d.error) R.cache.set(job.k, d); else R.cache.set(job.k, { sessions: {} }); })
+        .catch(() => {})
+        .finally(() => {
+          R.active--; R.pending.delete(job.k); job.resolve();
+          updateEvent(job.id, job.k); pump();
+        });
+    }
+  }
+  function updateEvent(id, k) {
+    if (k !== evKey(id)) return; // la catégorie a changé entre-temps
+    const el = $(`.ev[data-id="${CSS.escape(id)}"]`); if (!el) return;
+    $(".ev-w", el).innerHTML = winnerHTML(id);
+    if (el.classList.contains("open")) $(".ev-body", el).innerHTML = bodyHTML(id);
+    renderSummary();
+  }
+
+  function setupResults() {
+    $("#seasonSel").addEventListener("change", (e) => { R.open.clear(); loadSeason(e.target.value); });
+    $("#results").addEventListener("click", async (e) => {
+      const sub = e.target.closest(".subtab");
+      if (sub) {
+        const el = sub.closest(".ev"), k = evKey(el.dataset.id);
+        R.sub[k] = sub.dataset.sub; $(".ev-body", el).innerHTML = bodyHTML(el.dataset.id); return;
+      }
+      const head = e.target.closest(".ev-head"); if (!head) return;
+      const el = head.closest(".ev"), id = el.dataset.id, k = evKey(id);
+      const open = !el.classList.contains("open");
+      el.classList.toggle("open", open); head.setAttribute("aria-expanded", open);
+      open ? R.open.add(k) : R.open.delete(k);
+      if (open) {
+        $(".ev-body", el).innerHTML = bodyHTML(id);
+        if (!R.cache.has(k)) await fetchEvent(id);
+        if (isMobile()) setTimeout(() => el.scrollIntoView({ block: "start", behavior: "smooth" }), 80);
+      }
+    });
+  }
+
   /* ═══ TÉLÉPHONE : écrans, gestes, appli installable ═══════ */
   const isMobile = () => innerWidth <= 760;
   function updateBadge() {
@@ -531,7 +687,7 @@
     b.classList.toggle("hidden", !state.unread);
   }
   function setView(v, { scroll = true } = {}) {
-    if (!["home", "standings", "calendar", "feed"].includes(v)) v = "home";
+    if (!["home", "standings", "results", "calendar", "feed"].includes(v)) v = "home";
     const changed = v !== state.view;
     state.view = v;
     $$("[data-view]").forEach((el) => {
@@ -541,6 +697,7 @@
     });
     $$(".bn").forEach((b) => b.classList.toggle("active", b.dataset.go === v));
     if (v === "feed") { state.unread = 0; updateBadge(); }
+    if (v === "results") ensureResults();
     if (scroll && changed && isMobile()) scrollTo({ top: 0, behavior: "instant" in document.documentElement.style ? "instant" : "auto" });
     if (v === "calendar" && isMobile()) setTimeout(() => $("#calendar .gp.next")?.scrollIntoView({ block: "center", behavior: "smooth" }), 250);
     requestAnimationFrame(moveInk);
@@ -609,6 +766,7 @@
   document.addEventListener("DOMContentLoaded", async () => {
     setupTabs();
     setupNotif();
+    setupResults();
     setupMobile();
     $("#moreBtn").addEventListener("click", () => { state.showAll = !state.showAll; renderStandings(); });
     $("#search").addEventListener("input", (e) => { state.query = e.target.value.trim(); renderStandings(); });
@@ -616,6 +774,7 @@
     await intro();
     await loading;
     setupReveal();
+    if (!isMobile() || state.view === "results") ensureResults();
     setInterval(tickCountdown, 1000); tickCountdown();
     setInterval(() => {
       const s = Math.max(0, Math.round((state.nextAt - Date.now()) / 1000));

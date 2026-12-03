@@ -102,7 +102,7 @@
     </section>
 
     <!-- CATÉGORIES -->
-    <nav class="tabs" id="tabs" role="tablist" data-view="home standings">
+    <nav class="tabs" id="tabs" role="tablist" data-view="home standings results">
       <button class="tab active" data-cat="MotoGP" role="tab">MotoGP</button>
       <button class="tab" data-cat="Moto2" role="tab">Moto2</button>
       <button class="tab" data-cat="Moto3" role="tab">Moto3</button>
@@ -146,6 +146,16 @@
       <div class="calendar" id="calendar"></div>
     </section>
 
+    <!-- RÉSULTATS DES GP PASSÉS -->
+    <section class="card results-card" data-view="results">
+      <div class="card-head">
+        <h2>Résultats des Grands Prix</h2>
+        <label class="season-pick"><span>Saison</span><select id="seasonSel" aria-label="Choisir la saison"></select></label>
+      </div>
+      <div class="res-summary" id="resSummary"></div>
+      <div class="results" id="results"><div class="empty">Chargement des Grands Prix…</div></div>
+    </section>
+
     <!-- FIL D'ACTU -->
     <section class="card feed-card" data-view="feed">
       <div class="card-head">
@@ -167,6 +177,7 @@
   <nav class="bottom-nav" id="bottomNav" aria-label="Navigation">
     <button class="bn active" data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span><i class="bn-live"></i></button>
     <button class="bn" data-go="standings"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/></svg><span>Classement</span></button>
+    <button class="bn" data-go="results"><svg viewBox="0 0 24 24"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4zm10 4v4a3 3 0 0 0 2-3V7zM5 7v1a3 3 0 0 0 2 3V7z"/></svg><span>Résultats</span></button>
     <button class="bn" data-go="calendar"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg><span>Calendrier</span></button>
     <button class="bn" data-go="feed"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3zm3 4v2h10V8zm0 4v1h7v-1z"/></svg><span>Actu</span><b class="bn-badge hidden" id="feedBadge">0</b></button>
   </nav>
