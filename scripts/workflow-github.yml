@@ -1,0 +1,48 @@
+name: Donnees MotoGP (secours)
+
+# Récupère les données MotoGP depuis les serveurs de GitHub et les dépose
+# dans la branche "data". Le Worker Cloudflare les lit si la source MotoGP
+# refuse ses requêtes directes. La branche "main" n'est jamais modifiée.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Recuperer la branche data existante
+        run: |
+          git clone --depth 1 --branch data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out || mkdir -p out
+          rm -rf out/.git
+
+      - name: Generer les donnees
+        run: node scripts/build-data.mjs out
+
+      - name: Publier sur la branche data
+        if: always()
+        run: |
+          cd out
+          [ -f data.json ] || { echo "Rien a publier"; exit 0; }
+          git init -q -b data
+          git config user.name  "moto-live-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Donnees $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+          echo "Branche data mise a jour"

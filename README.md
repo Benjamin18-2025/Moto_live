@@ -2,7 +2,7 @@
 
 Application web qui suit **en direct** le championnat du monde **MotoGP, Moto2 et Moto3** : classements, dernier podium, force des constructeurs, calendrier avec compte à rebours, **timing live rafraîchi toutes les 5 secondes** pendant les sessions et fil d'actu qui se remplit tout seul.
 
-Conçue pour **Cloudflare Pages** : les dossiers `functions/` deviennent automatiquement de petites fonctions serveur qui interrogent les données MotoGP en temps réel. Aucun serveur à gérer, aucun build, plan gratuit suffisant.
+Conçue pour **Cloudflare Workers** : `worker.js` sert le site (dossier `public/`) et une petite API (`/api/*`) qui va chercher les données MotoGP. Aucun serveur à gérer, plan gratuit suffisant.
 
 ## 🏆 Onglet Résultats
 
@@ -23,55 +23,43 @@ Le site se transforme en vraie appli mobile :
 - vibration à chaque nouvel événement (Android), alertes en haut de l'écran
 - **installable** : sur iPhone *Partager → Sur l'écran d'accueil*, sur Android *menu ⋮ → Installer l'application*. Elle s'ouvre alors en plein écran, comme une appli, et reste consultable sans réseau (dernières données connues)
 
-## ⚡ Comment le « live » fonctionne
+## ⚡ D'où viennent les données
 
 ```
-Navigateur ──► /api/data  (Cloudflare Function, cache 60 s) ──► API MotoGP
-           └─► /api/live  (Cloudflare Function, cache 5 s)  ──► live timing
-           └─► data/data.json  (copie de secours si l'API ne répond pas)
+Navigateur ─► Worker Cloudflare /api/*
+                 ├─ 1. API MotoGP en direct (timing toutes les 5 s)
+                 └─ 2. si refusée : branche GitHub « data » (mise à jour toutes les 10 min)
+             └─► public/data/data.json (copie de secours ultime)
 ```
 
-| Situation | Rafraîchissement dans le navigateur |
-|---|---|
-| Hors week-end de course | données complètes toutes les 60 s |
-| Week-end de course | données toutes les 30 s + vérification du live toutes les 20 s |
-| **Session en piste** | **timing toutes les 5 s** |
+La source MotoGP (hébergée chez Amazon CloudFront) peut **refuser les serveurs de Cloudflare** (erreur 403). Dans ce cas, une **GitHub Action** récupère les données depuis les serveurs de GitHub toutes les 10 minutes. Elle les dépose dans la branche `data` du dépôt (la branche `main` n'est jamais touchée), et le Worker les lit automatiquement. L'indicateur en haut à droite affiche alors « Relais GitHub » au lieu de « Live ».
 
-Événements détectés et notifiés instantanément : début de session, **changement de leader en piste**, fin de session, victoire, nouveau leader du championnat, titre de champion. Le fil d'actu est conservé dans le navigateur, il s'enrichit au fil des visites.
+**Diagnostic :** `https://<ton-site>/api/debug` montre si la source accepte Cloudflare et si le relais GitHub est à jour.
 
-## 🚀 Mise en ligne (GitHub + Cloudflare)
+## 🚀 Mise en ligne (GitHub + Cloudflare Workers)
 
-Le projet marche avec **les deux types de projets Cloudflare**.
+1. **Envoyer les fichiers** du zip dans le dépôt : `public/`, `lib/`, `functions/`, `scripts/`, `worker.js`, `wrangler.toml`, `README.md`.
+2. **Créer la tâche GitHub** (l'envoi par le site GitHub ignore les dossiers qui commencent par un point) :
+   *Add file → Create new file* → nom : `.github/workflows/update.yml` → colle le contenu de `scripts/workflow-github.yml` → *Commit changes*.
+3. **Autoriser la tâche à écrire** : *Settings → Actions → General → Workflow permissions → Read and write permissions → Save*.
+4. **Lancer une première fois** : onglet *Actions* → « Donnees MotoGP (secours) » → *Run workflow*. Ensuite, elle tourne toute seule toutes les 10 min.
+5. **Cloudflare** : *Worker → Settings → Build → Branch control* → désactive les builds des branches autres que `main` (sinon chaque mise à jour de la branche `data` lance un build pour rien).
 
-### Option A : Cloudflare Workers (le choix par défaut de Cloudflare)
-1. Envoie **tout le contenu** du dossier à la racine de ton dépôt GitHub.
-2. Cloudflare : *Workers & Pages → Create → Import a repository* → choisis le dépôt.
-3. Laisse les réglages par défaut : **Deploy command** `npx wrangler deploy`, pas de build command.
-4. Site en ligne sur `https://moto-live.<ton-compte>.workers.dev`.
-
-`wrangler.toml` + `worker.js` s'occupent de tout : `/api/*` → données en direct, le reste → fichiers du site.
-
-### Option B : Cloudflare Pages
-Onglet *Pages → Import an existing Git repository*, framework `None`, build command vide, output directory `/`. Les fichiers `functions/api/*` sont utilisés automatiquement.
-
-### Vérifier que le live marche
-Ouvre `https://<ton-site>/api/data` : tu dois voir du JSON avec la saison en cours. Si le site affiche « Hors ligne », la source MotoGP ne répond pas et le site affiche la copie de secours.
-
-**Conseil :** branche un domaine perso (*Settings → Domains & Routes*). Le cache partagé de Cloudflare n'est actif que sur un domaine perso. Sur `workers.dev`, le Worker utilise sa propre mémoire, ce qui suffit pour un site perso.
+Le dépôt utilisé pour le relais est indiqué dans `wrangler.toml` (`DATA_REPO`). Il doit être **public**.
 
 ## 🗂️ Structure
 
 ```
-index.html, style.css, app.js     le site
+public/                           le site (index.html, style.css, app.js, icônes…)
 worker.js                         point d'entrée Cloudflare Workers
 functions/api/*.js                mêmes routes pour Cloudflare Pages
 lib/handlers.js                   GET /api/data, /api/live, /api/season, /api/event
 lib/motogp.js                     récupération et mise en forme des données
 lib/cache.js                      cache Cloudflare + dernière version valide (24 h)
-data/data.json                    copie de secours (classement final 2026 + calendrier 2027)
-scripts/update.mjs                rafraîchit la copie de secours à la main
-.github/workflows/update.yml      rafraîchit la copie de secours (bouton manuel)
-wrangler.toml, .assetsignore, _headers   configuration Cloudflare
+public/data/data.json             copie de secours ultime (2026 + calendrier 2027)
+scripts/build-data.mjs            génère la branche data (lancé par la GitHub Action)
+scripts/workflow-github.yml       copie de la GitHub Action, à coller dans .github/workflows/
+wrangler.toml, public/_headers    configuration Cloudflare
 ```
 
 ## 🧪 Tester en local
@@ -91,6 +79,5 @@ Puis ouvre http://localhost:8788. Les fonctions `/api/*` tournent comme sur Clou
 ## ℹ️ Bon à savoir
 
 - **Quota gratuit Cloudflare** : 100 000 appels de fonctions par jour. Pendant une session, un visiteur fait environ 12 appels par minute. C'est large pour un site perso. Si ton site devient très fréquenté, passe `LIVE_MS` à 10 s.
-- **Pas de commits automatiques** : sur Cloudflare, chaque commit relance un déploiement (500 par mois en gratuit). Le workflow GitHub est donc manuel. Il ne sert qu'à rafraîchir la copie de secours de temps en temps.
 - Les données viennent de l'API publique (non documentée) utilisée par motogp.com. Si elle change ou bloque les requêtes, le site sert la dernière version valide pendant 24 h, puis la copie de secours.
 - Projet non officiel, sans lien avec Dorna Sports ou la FIM. MotoGP™ est une marque de Dorna.

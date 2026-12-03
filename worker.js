@@ -1,19 +1,18 @@
 // ─────────────────────────────────────────────────────────────
 //  MOTO//LIVE — point d'entrée Cloudflare Workers
-//  /api/data, /api/live, /api/season, /api/event → données en direct
-//  tout le reste → fichiers du site (index.html, app.js…)
+//  /api/* → données (source directe, ou secours GitHub)
+//  tout le reste → fichiers du site (dossier public/)
 // ─────────────────────────────────────────────────────────────
-import { handleData, handleLive, handleSeason, handleEvent } from "./lib/handlers.js";
+import { handleData, handleLive, handleSeason, handleEvent, handleDebug } from "./lib/handlers.js";
+
+const ROUTES = { "/api/data": handleData, "/api/live": handleLive, "/api/season": handleSeason, "/api/event": handleEvent, "/api/debug": handleDebug };
 
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
-    const c = { request, waitUntil: (p) => ctx.waitUntil(p) };
-    if (request.method === "GET" || request.method === "HEAD") {
-      if (pathname === "/api/data") return handleData(c);
-      if (pathname === "/api/live") return handleLive(c);
-      if (pathname === "/api/season") return handleSeason(c);
-      if (pathname === "/api/event") return handleEvent(c);
+    const route = ROUTES[pathname];
+    if (route && (request.method === "GET" || request.method === "HEAD")) {
+      return route({ request, env, waitUntil: (p) => ctx.waitUntil(p) });
     }
     if (pathname.startsWith("/api/")) return new Response('{"error":"not found"}', { status: 404, headers: { "Content-Type": "application/json" } });
     return env.ASSETS.fetch(request);
