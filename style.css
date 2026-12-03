@@ -522,6 +522,8 @@ footer p:last-child { font-family: var(--mono); font-size: 12px; }
   border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: 700 18px var(--display); font-style: italic; padding: 7px 34px 7px 14px; cursor: pointer; outline: none;
 }
 .season-pick select:focus { border-color: var(--red); }
+.res-summary { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.res-summary:empty { display: none; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); font-size: 13px; font-weight: 600; }
 .chip b { font-family: var(--display); font-weight: 900; font-size: 16px; color: var(--yellow); }
 .chip.lead { border-color: var(--gold); background: rgba(255, 204, 51, .1); }

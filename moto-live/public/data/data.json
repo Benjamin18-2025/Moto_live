@@ -1,0 +1,661 @@
+{
+ "updatedAt": "2026-12-03T13:31:04.277Z",
+ "source": "seed",
+ "season": {
+  "year": 2026,
+  "finished": true,
+  "label": "Saison 2026 terminée"
+ },
+ "calendar": {
+  "year": 2027,
+  "events": [
+   {
+    "round": 1,
+    "name": "GP de Thaïlande",
+    "circuit": "Chang International Circuit",
+    "country": "TH",
+    "dateStart": "2027-03-05T14:00:00.000Z",
+    "dateEnd": "2027-03-07T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 2,
+    "name": "GP de Qatar",
+    "circuit": "Lusail International Circuit",
+    "country": "QA",
+    "dateStart": "2027-03-12T14:00:00.000Z",
+    "dateEnd": "2027-03-14T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 3,
+    "name": "GP de Brésil",
+    "circuit": "Autódromo Ayrton Senna, Goiânia",
+    "country": "BR",
+    "dateStart": "2027-04-02T14:00:00.000Z",
+    "dateEnd": "2027-04-04T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 4,
+    "name": "GP d'Argentine",
+    "circuit": "Autódromo Oscar y Juan Gálvez",
+    "country": "AR",
+    "dateStart": "2027-04-09T14:00:00.000Z",
+    "dateEnd": "2027-04-11T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 5,
+    "name": "GP d'Amériques",
+    "circuit": "Circuit of the Americas",
+    "country": "US",
+    "dateStart": "2027-04-23T14:00:00.000Z",
+    "dateEnd": "2027-04-25T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 6,
+    "name": "GP d'Espagne",
+    "circuit": "Circuito de Jerez",
+    "country": "ES",
+    "dateStart": "2027-05-07T14:00:00.000Z",
+    "dateEnd": "2027-05-09T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 7,
+    "name": "GP de France",
+    "circuit": "Le Mans",
+    "country": "FR",
+    "dateStart": "2027-05-14T14:00:00.000Z",
+    "dateEnd": "2027-05-16T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 8,
+    "name": "GP d'Italie",
+    "circuit": "Mugello",
+    "country": "IT",
+    "dateStart": "2027-05-28T14:00:00.000Z",
+    "dateEnd": "2027-05-30T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 9,
+    "name": "GP de Catalogne",
+    "circuit": "Barcelona-Catalunya",
+    "country": "ES",
+    "dateStart": "2027-06-11T14:00:00.000Z",
+    "dateEnd": "2027-06-13T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 10,
+    "name": "GP de Pays-Bas",
+    "circuit": "TT Circuit Assen",
+    "country": "NL",
+    "dateStart": "2027-06-25T14:00:00.000Z",
+    "dateEnd": "2027-06-27T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 11,
+    "name": "GP d'Allemagne",
+    "circuit": "Sachsenring",
+    "country": "DE",
+    "dateStart": "2027-07-09T14:00:00.000Z",
+    "dateEnd": "2027-07-11T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 12,
+    "name": "GP de Tchéquie",
+    "circuit": "Brno",
+    "country": "CZ",
+    "dateStart": "2027-07-16T14:00:00.000Z",
+    "dateEnd": "2027-07-18T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 13,
+    "name": "GP de Grande-Bretagne",
+    "circuit": "Silverstone",
+    "country": "GB",
+    "dateStart": "2027-08-13T14:00:00.000Z",
+    "dateEnd": "2027-08-15T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 14,
+    "name": "GP d'Autriche",
+    "circuit": "Red Bull Ring",
+    "country": "AT",
+    "dateStart": "2027-08-27T14:00:00.000Z",
+    "dateEnd": "2027-08-29T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 15,
+    "name": "GP de Saint-Marin",
+    "circuit": "Misano",
+    "country": "SM",
+    "dateStart": "2027-09-10T14:00:00.000Z",
+    "dateEnd": "2027-09-12T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 16,
+    "name": "GP d'Aragon",
+    "circuit": "MotorLand Aragón",
+    "country": "ES",
+    "dateStart": "2027-09-17T14:00:00.000Z",
+    "dateEnd": "2027-09-19T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 17,
+    "name": "GP de Portugal",
+    "circuit": "Portimão",
+    "country": "PT",
+    "dateStart": "2027-10-01T14:00:00.000Z",
+    "dateEnd": "2027-10-03T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 18,
+    "name": "GP de Japon",
+    "circuit": "Mobility Resort Motegi",
+    "country": "JP",
+    "dateStart": "2027-10-15T14:00:00.000Z",
+    "dateEnd": "2027-10-17T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 19,
+    "name": "GP de Malaisie",
+    "circuit": "Sepang",
+    "country": "MY",
+    "dateStart": "2027-10-22T14:00:00.000Z",
+    "dateEnd": "2027-10-24T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 20,
+    "name": "GP d'Indonésie",
+    "circuit": "Mandalika",
+    "country": "ID",
+    "dateStart": "2027-10-29T14:00:00.000Z",
+    "dateEnd": "2027-10-31T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 21,
+    "name": "GP d'Australie",
+    "circuit": "Adelaide Street Circuit",
+    "country": "AU",
+    "dateStart": "2027-11-12T14:00:00.000Z",
+    "dateEnd": "2027-11-14T14:00:00.000Z",
+    "status": "upcoming"
+   },
+   {
+    "round": 22,
+    "name": "GP de Valence",
+    "circuit": "Circuit Ricardo Tormo",
+    "country": "ES",
+    "dateStart": "2027-11-26T14:00:00.000Z",
+    "dateEnd": "2027-11-28T14:00:00.000Z",
+    "status": "upcoming"
+   }
+  ]
+ },
+ "categories": {
+  "MotoGP": {
+   "standings": [
+    {
+     "pos": 1,
+     "name": "Marc Marquez",
+     "number": 93,
+     "country": "ES",
+     "team": "Ducati Lenovo Team",
+     "bike": "Ducati",
+     "points": 459
+    },
+    {
+     "pos": 2,
+     "name": "Marco Bezzecchi",
+     "number": 72,
+     "country": "IT",
+     "team": "Aprilia Racing",
+     "bike": "Aprilia",
+     "points": 419
+    },
+    {
+     "pos": 3,
+     "name": "Jorge Martin",
+     "number": 89,
+     "country": "ES",
+     "team": "Aprilia Racing",
+     "bike": "Aprilia",
+     "points": 416
+    },
+    {
+     "pos": 4,
+     "name": "Pedro Acosta",
+     "number": 37,
+     "country": "ES",
+     "team": "Red Bull KTM Factory Racing",
+     "bike": "KTM",
+     "points": 334
+    },
+    {
+     "pos": 5,
+     "name": "Ai Ogura",
+     "number": 79,
+     "country": "JP",
+     "team": "Trackhouse MotoGP Team",
+     "bike": "Aprilia",
+     "points": 325
+    },
+    {
+     "pos": 6,
+     "name": "Fabio Di Giannantonio",
+     "number": 49,
+     "country": "IT",
+     "team": "Pertamina Enduro VR46",
+     "bike": "Ducati",
+     "points": 310
+    },
+    {
+     "pos": 7,
+     "name": "Raul Fernandez",
+     "number": 25,
+     "country": "ES",
+     "team": "Trackhouse MotoGP Team",
+     "bike": "Aprilia",
+     "points": 308
+    },
+    {
+     "pos": 8,
+     "name": "Alex Marquez",
+     "number": 73,
+     "country": "ES",
+     "team": "BK8 Gresini Racing",
+     "bike": "Ducati",
+     "points": 208
+    },
+    {
+     "pos": 9,
+     "name": "Francesco Bagnaia",
+     "number": 63,
+     "country": "IT",
+     "team": "Ducati Lenovo Team",
+     "bike": "Ducati",
+     "points": 173
+    },
+    {
+     "pos": 10,
+     "name": "Enea Bastianini",
+     "number": 23,
+     "country": "IT",
+     "team": "Red Bull KTM Tech3",
+     "bike": "KTM",
+     "points": 167
+    },
+    {
+     "pos": 11,
+     "name": "Fermin Aldeguer",
+     "number": 54,
+     "country": "ES",
+     "team": "BK8 Gresini Racing",
+     "bike": "Ducati",
+     "points": 148
+    },
+    {
+     "pos": 12,
+     "name": "Brad Binder",
+     "number": 33,
+     "country": "ZA",
+     "team": "Red Bull KTM Factory Racing",
+     "bike": "KTM",
+     "points": 129
+    },
+    {
+     "pos": 13,
+     "name": "Luca Marini",
+     "number": 10,
+     "country": "IT",
+     "team": "Honda HRC Castrol",
+     "bike": "Honda",
+     "points": 125
+    },
+    {
+     "pos": 14,
+     "name": "Fabio Quartararo",
+     "number": 20,
+     "country": "FR",
+     "team": "Monster Energy Yamaha",
+     "bike": "Yamaha",
+     "points": 87
+    },
+    {
+     "pos": 15,
+     "name": "Diogo Moreira",
+     "number": null,
+     "country": "BR",
+     "team": "Pro Honda LCR",
+     "bike": "Honda",
+     "points": 82
+    },
+    {
+     "pos": 16,
+     "name": "Franco Morbidelli",
+     "number": 21,
+     "country": "IT",
+     "team": "Pertamina Enduro VR46",
+     "bike": "Ducati",
+     "points": 71
+    },
+    {
+     "pos": 17,
+     "name": "Johann Zarco",
+     "number": 5,
+     "country": "FR",
+     "team": "Castrol Honda LCR",
+     "bike": "Honda",
+     "points": 66
+    },
+    {
+     "pos": 18,
+     "name": "Joan Mir",
+     "number": 36,
+     "country": "ES",
+     "team": "Honda HRC Castrol",
+     "bike": "Honda",
+     "points": 39
+    },
+    {
+     "pos": 19,
+     "name": "Jack Miller",
+     "number": 43,
+     "country": "AU",
+     "team": "Prima Pramac Yamaha",
+     "bike": "Yamaha",
+     "points": 34
+    },
+    {
+     "pos": 20,
+     "name": "Alex Rins",
+     "number": 42,
+     "country": "ES",
+     "team": "Monster Energy Yamaha",
+     "bike": "Yamaha",
+     "points": 31
+    },
+    {
+     "pos": 21,
+     "name": "Iker Lecuona",
+     "number": null,
+     "country": "ES",
+     "team": "Ducati Lenovo Team",
+     "bike": "Ducati",
+     "points": 25
+    },
+    {
+     "pos": 22,
+     "name": "Toprak Razgatlioglu",
+     "number": 7,
+     "country": "TR",
+     "team": "Prima Pramac Yamaha",
+     "bike": "Yamaha",
+     "points": 18
+    },
+    {
+     "pos": 23,
+     "name": "Maverick Viñales",
+     "number": 12,
+     "country": "ES",
+     "team": "Red Bull KTM Tech3",
+     "bike": "KTM",
+     "points": 17
+    },
+    {
+     "pos": 24,
+     "name": "Pol Espargaro",
+     "number": null,
+     "country": "ES",
+     "team": "Red Bull KTM Tech3",
+     "bike": "KTM",
+     "points": 11
+    },
+    {
+     "pos": 25,
+     "name": "Augusto Fernandez",
+     "number": null,
+     "country": "ES",
+     "team": "Yamaha Factory Racing",
+     "bike": "Yamaha",
+     "points": 6
+    },
+    {
+     "pos": 26,
+     "name": "Somkiat Chantra",
+     "number": null,
+     "country": "TH",
+     "team": "Honda HRC Castrol",
+     "bike": "Honda",
+     "points": 3
+    },
+    {
+     "pos": 27,
+     "name": "Takaaki Nakagami",
+     "number": null,
+     "country": "JP",
+     "team": "Honda HRC",
+     "bike": "Honda",
+     "points": 3
+    },
+    {
+     "pos": 28,
+     "name": "Jake Dixon",
+     "number": null,
+     "country": "GB",
+     "team": "Honda HRC Castrol",
+     "bike": "Honda",
+     "points": 2
+    }
+   ],
+   "lastRace": null
+  },
+  "Moto2": {
+   "standings": [
+    {
+     "pos": 1,
+     "name": "Manuel Gonzalez",
+     "number": 18,
+     "country": "ES",
+     "team": "Liqui Moly Dynavolt Intact GP",
+     "bike": "Kalex",
+     "points": 297.5
+    },
+    {
+     "pos": 2,
+     "name": "Izan Guevara",
+     "number": null,
+     "country": "ES",
+     "team": "Blu Cru Pramac Yamaha Moto2",
+     "bike": "Boscoscuro",
+     "points": 295
+    },
+    {
+     "pos": 3,
+     "name": "Ivan Ortola",
+     "number": null,
+     "country": "ES",
+     "team": "QJMotor - MSI",
+     "bike": "Kalex",
+     "points": 230.5
+    }
+   ],
+   "lastRace": {
+    "id": "seed-m2-val26",
+    "name": "Grand Prix de Valence",
+    "circuit": "Circuit Ricardo Tormo",
+    "country": "ES",
+    "date": "2026-11-29T11:15:00Z",
+    "podium": [
+     {
+      "pos": 1,
+      "name": "Senna Agius",
+      "number": 81,
+      "country": "AU",
+      "team": "Liqui Moly Dynavolt Intact GP",
+      "time": "34'09.493"
+     },
+     {
+      "pos": 2,
+      "name": "Alex Escrig",
+      "number": null,
+      "country": "ES",
+      "team": "Klint Racing Team",
+      "time": "+2.157"
+     },
+     {
+      "pos": 3,
+      "name": "Collin Veijer",
+      "number": null,
+      "country": "NL",
+      "team": "Red Bull KTM Ajo",
+      "time": "+4.908"
+     }
+    ]
+   }
+  },
+  "Moto3": {
+   "standings": [
+    {
+     "pos": 1,
+     "name": "Maximo Quiles",
+     "number": null,
+     "country": "ES",
+     "team": "CFMoto Gaviota Aspar Team",
+     "bike": "KTM",
+     "points": 433
+    },
+    {
+     "pos": 2,
+     "name": "David Almansa",
+     "number": 22,
+     "country": "ES",
+     "team": "Liqui Moly Dynavolt Intact GP",
+     "bike": "KTM",
+     "points": 291
+    },
+    {
+     "pos": 3,
+     "name": "Alvaro Carpe",
+     "number": 83,
+     "country": "ES",
+     "team": "Red Bull KTM Ajo",
+     "bike": "KTM",
+     "points": 244
+    },
+    {
+     "pos": 4,
+     "name": "Brian Uriarte",
+     "number": null,
+     "country": "ES",
+     "team": "Red Bull KTM Ajo",
+     "bike": "KTM",
+     "points": 230
+    }
+   ],
+   "lastRace": {
+    "id": "seed-m3-val26",
+    "name": "Grand Prix de Valence",
+    "circuit": "Circuit Ricardo Tormo",
+    "country": "ES",
+    "date": "2026-11-29T10:00:00Z",
+    "podium": [
+     {
+      "pos": 1,
+      "name": "David Almansa",
+      "number": 22,
+      "country": "ES",
+      "team": "Liqui Moly Dynavolt Intact GP",
+      "time": "32'36.808"
+     },
+     {
+      "pos": 2,
+      "name": "Alvaro Carpe",
+      "number": 83,
+      "country": "ES",
+      "team": "Red Bull KTM Ajo",
+      "time": "+0.337"
+     },
+     {
+      "pos": 3,
+      "name": "Maximo Quiles",
+      "number": null,
+      "country": "ES",
+      "team": "CFMoto Gaviota Aspar Team",
+      "time": "+0.386"
+     }
+    ]
+   }
+  }
+ },
+ "live": {
+  "active": false
+ },
+ "feed": [
+  {
+   "id": "seed-cons",
+   "ts": "2026-11-29T15:10:00Z",
+   "type": "win",
+   "category": "MotoGP",
+   "title": "Aprilia sacré chez les constructeurs",
+   "text": "Aprilia remporte le titre constructeurs 2026, en plus du titre équipes décroché à Portimão."
+  },
+  {
+   "id": "seed-m3champ",
+   "ts": "2026-11-29T11:00:00Z",
+   "type": "champion",
+   "category": "Moto3",
+   "title": "Máximo Quiles champion du monde Moto3 2026",
+   "text": "Saison record conclue avec 433 points et un podium à Valence."
+  },
+  {
+   "id": "seed-m2champ",
+   "ts": "2026-11-29T12:00:00Z",
+   "type": "champion",
+   "category": "Moto2",
+   "title": "Manuel González champion du monde Moto2 2026",
+   "text": "Titre décroché à Valence avec 2,5 points d'avance sur Izan Guevara, le plus petit écart de l'histoire de la Moto2."
+  },
+  {
+   "id": "seed-p2",
+   "ts": "2026-11-29T15:05:00Z",
+   "type": "leader",
+   "category": "MotoGP",
+   "title": "Bezzecchi vice-champion",
+   "text": "Marco Bezzecchi devance son coéquipier Aprilia Jorge Martín de 3 points pour la 2e place."
+  },
+  {
+   "id": "seed-champ",
+   "ts": "2026-11-29T15:00:00Z",
+   "type": "champion",
+   "category": "MotoGP",
+   "title": "Marc Márquez champion du monde 2026",
+   "text": "Le pilote Ducati termine avec 40 points d'avance après avoir comblé un retard record de 102 points."
+  },
+  {
+   "id": "seed-cal27",
+   "ts": "2026-09-25T10:00:00Z",
+   "type": "info",
+   "category": "MotoGP",
+   "title": "Calendrier 2027 dévoilé",
+   "text": "22 Grands Prix, nouvelle ère 850 cc avec Pirelli : Buenos Aires et Adelaide font leur entrée."
+  }
+ ]
+}

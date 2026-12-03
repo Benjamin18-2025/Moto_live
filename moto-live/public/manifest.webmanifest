@@ -1,0 +1,53 @@
+{
+  "name": "MOTO//LIVE — MotoGP en direct",
+  "short_name": "MotoLive",
+  "description": "Classements, résultats, calendrier et timing MotoGP, Moto2 et Moto3 en direct.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
+  "icons": [
+    {
+      "src": "assets/icon-192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-192-maskable.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon-512-maskable.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Classement",
+      "url": "./#standings"
+    },
+    {
+      "name": "Calendrier",
+      "url": "./#calendar"
+    },
+    {
+      "name": "Actu",
+      "url": "./#feed"
+    }
+  ],
+  "id": "./"
+}

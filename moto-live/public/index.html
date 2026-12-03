@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MotoLive" />
+  <link rel="manifest" href="manifest.webmanifest?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
+  <title>MOTO//LIVE — Championnat du monde MotoGP en direct</title>
+  <meta name="description" content="Classements, résultats, calendrier et live timing MotoGP, Moto2 et Moto3 — mis à jour automatiquement." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Séquence de départ : 5 feux rouges puis extinction -->
+  <div id="intro" aria-hidden="true">
+    <div class="lights">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="intro-go">LIGHTS OUT</div>
+  </div>
+
+  <div class="noise" aria-hidden="true"></div>
+  <div class="streaks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <header class="topbar">
+    <a class="logo" href="#">
+      <span class="logo-moto">MOTO</span><span class="logo-sep">//</span><span class="logo-live">LIVE</span>
+    </a>
+    <div class="status">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncText">Connexion…</span>
+    </div>
+    <button class="notif-btn" id="notifBtn" title="Activer les notifications">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z"/></svg>
+      <span>Alertes</span>
+    </button>
+  </header>
+
+  <div class="ticker" aria-label="Dernières actus">
+    <div class="ticker-label">FLASH</div>
+    <div class="ticker-track"><div class="ticker-inner" id="ticker"></div></div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero" data-view="home">
+      <div class="hero-bg-num" id="heroNum">93</div>
+      <div class="hero-left">
+        <div class="eyebrow" id="seasonLabel">Saison</div>
+        <h1 class="hero-title">
+          <span class="hero-kicker" id="heroKicker">Champion du monde</span>
+          <span class="hero-name" id="heroName">—</span>
+        </h1>
+        <div class="hero-meta" id="heroMeta"></div>
+        <div class="hero-stats">
+          <div class="stat"><b id="statPts" data-count="0">0</b><small>points</small></div>
+          <div class="stat"><b id="statGap" data-count="0">0</b><small>pts d'avance</small></div>
+          <div class="stat"><b id="statRiders" data-count="0">0</b><small>pilotes classés</small></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="countdown-card">
+          <div class="cd-head">
+            <span class="eyebrow" id="cdLabel">Prochain Grand Prix</span>
+            <span class="cd-round" id="cdRound">R01</span>
+          </div>
+          <div class="cd-name" id="cdName">—</div>
+          <div class="cd-circuit" id="cdCircuit">—</div>
+          <div class="countdown" id="countdown">
+            <div><b data-u="d">00</b><small>jours</small></div>
+            <div><b data-u="h">00</b><small>heures</small></div>
+            <div><b data-u="m">00</b><small>min</small></div>
+            <div><b data-u="s">00</b><small>sec</small></div>
+          </div>
+          <div class="cd-date" id="cdDate"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE -->
+    <section class="live-panel hidden" id="livePanel" data-view="home">
+      <div class="live-head">
+        <span class="live-badge"><i></i>EN DIRECT</span>
+        <div>
+          <div class="live-session" id="liveSession">—</div>
+          <div class="live-event" id="liveEvent">—</div>
+        </div>
+        <div class="live-right">
+          <div class="live-remaining" id="liveRemaining"></div>
+          <div class="live-updated" id="liveUpdated"></div>
+        </div>
+      </div>
+      <ol class="timing" id="liveTiming"></ol>
+    </section>
+
+    <!-- CATÉGORIES -->
+    <nav class="tabs" id="tabs" role="tablist" data-view="home standings results">
+      <button class="tab active" data-cat="MotoGP" role="tab">MotoGP</button>
+      <button class="tab" data-cat="Moto2" role="tab">Moto2</button>
+      <button class="tab" data-cat="Moto3" role="tab">Moto3</button>
+      <span class="tab-ink" id="tabInk"></span>
+    </nav>
+
+    <div class="grid">
+      <!-- CLASSEMENT -->
+      <section class="card standings-card" data-view="standings">
+        <div class="card-head">
+          <h2>Classement pilotes</h2>
+          <input class="search" id="search" type="search" placeholder="Rechercher un pilote…" />
+        </div>
+        <ol class="standings" id="standings"></ol>
+        <button class="more" id="moreBtn">Voir tout le classement</button>
+      </section>
+
+      <div class="side">
+        <!-- DERNIÈRE COURSE / PODIUM -->
+        <section class="card podium-card" id="podiumCard" data-view="home">
+          <div class="card-head"><h2 id="podiumTitle">Podium du championnat</h2></div>
+          <div class="podium-sub" id="podiumSub"></div>
+          <div class="podium" id="podium"></div>
+        </section>
+
+        <!-- CONSTRUCTEURS -->
+        <section class="card makers-card" data-view="standings">
+          <div class="card-head"><h2>Force des constructeurs</h2></div>
+          <p class="hint">Points cumulés par les pilotes de chaque marque</p>
+          <div class="makers" id="makers"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- CALENDRIER -->
+    <section class="card calendar-card" data-view="calendar">
+      <div class="card-head">
+        <h2 id="calTitle">Calendrier</h2>
+        <div class="cal-progress"><span id="calProgressText"></span><div class="bar"><i id="calProgress"></i></div></div>
+      </div>
+      <div class="calendar" id="calendar"></div>
+    </section>
+
+    <!-- RÉSULTATS DES GP PASSÉS -->
+    <section class="card results-card" data-view="results">
+      <div class="card-head">
+        <h2>Résultats des Grands Prix</h2>
+        <label class="season-pick"><span>Saison</span><select id="seasonSel" aria-label="Choisir la saison"></select></label>
+      </div>
+      <div class="results" id="results"><div class="empty">Chargement des Grands Prix…</div></div>
+    </section>
+
+    <!-- FIL D'ACTU -->
+    <section class="card feed-card" data-view="feed">
+      <div class="card-head">
+        <h2>Fil de la compétition</h2>
+        <span class="hint" id="nextCheck"></span>
+      </div>
+      <ol class="feed" id="feed"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Données en direct via Cloudflare · timing rafraîchi toutes les 5 s pendant les sessions · Site non officiel, sans lien avec Dorna ou la FIM.</p>
+    <p id="footUpdated"></p>
+  </footer>
+
+  <div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-wheel"></span><span class="ptr-text">Tirer pour actualiser</span></div>
+
+  <!-- Barre de navigation mobile -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigation">
+    <button class="bn active" data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span><i class="bn-live"></i></button>
+    <button class="bn" data-go="standings"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/></svg><span>Classement</span></button>
+    <button class="bn" data-go="results"><svg viewBox="0 0 24 24"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4zm10 4v4a3 3 0 0 0 2-3V7zM5 7v1a3 3 0 0 0 2 3V7z"/></svg><span>Résultats</span></button>
+    <button class="bn" data-go="calendar"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg><span>Calendrier</span></button>
+    <button class="bn" data-go="feed"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3zm3 4v2h10V8zm0 4v1h7v-1z"/></svg><span>Actu</span><b class="bn-badge hidden" id="feedBadge">0</b></button>
+  </nav>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

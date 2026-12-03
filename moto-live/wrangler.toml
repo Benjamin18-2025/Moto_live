@@ -1,0 +1,15 @@
+# Configuration Cloudflare Workers (déploiement : npx wrangler deploy)
+name = "moto-live"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# Fichiers du site : uniquement le dossier public/
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Secours si la source MotoGP refuse Cloudflare : la branche « data »
+# de ce dépôt GitHub, remplie par la GitHub Action (voir README)
+[vars]
+DATA_REPO = "Benjamin18-2025/Moto_live"
+DATA_BRANCH = "data"
