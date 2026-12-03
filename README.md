@@ -32,36 +32,43 @@ Navigateur ──► /api/data  (Cloudflare Function, cache 60 s) ──► API 
 
 ## 🚀 Mise en ligne (GitHub + Cloudflare)
 
-1. **GitHub** : crée un dépôt et envoie **tout le contenu** du dossier à la racine, y compris `functions/`, `lib/` et le dossier caché `.github`.
-2. **Cloudflare** : *Workers & Pages → Create → Pages → Connect to Git* → choisis ton dépôt.
-3. Réglages de build :
-   - **Framework preset** : `None`
-   - **Build command** : *(laisser vide)*
-   - **Build output directory** : `/` (ou `.`)
-4. **Save and Deploy**. Après une minute, ton site est en ligne sur `https://<projet>.pages.dev`. Tu peux ajouter ton domaine dans *Custom domains*.
+Le projet marche avec **les deux types de projets Cloudflare**.
 
-Chaque `git push` redéploie le site automatiquement.
+### Option A : Cloudflare Workers (le choix par défaut de Cloudflare)
+1. Envoie **tout le contenu** du dossier à la racine de ton dépôt GitHub.
+2. Cloudflare : *Workers & Pages → Create → Import a repository* → choisis le dépôt.
+3. Laisse les réglages par défaut : **Deploy command** `npx wrangler deploy`, pas de build command.
+4. Site en ligne sur `https://moto-live.<ton-compte>.workers.dev`.
 
-**Vérifier que le live marche :** ouvre `https://<projet>.pages.dev/api/data`. Tu dois voir du JSON avec la saison en cours. En haut à droite du site, le point vert affiche « Live · MAJ … ». Si tu vois « Mode hors ligne », c'est que l'API ne répond pas : le site affiche alors la copie de secours.
+`wrangler.toml` + `worker.js` s'occupent de tout : `/api/*` → données en direct, le reste → fichiers du site.
+
+### Option B : Cloudflare Pages
+Onglet *Pages → Import an existing Git repository*, framework `None`, build command vide, output directory `/`. Les fichiers `functions/api/*` sont utilisés automatiquement.
+
+### Vérifier que le live marche
+Ouvre `https://<ton-site>/api/data` : tu dois voir du JSON avec la saison en cours. Si le site affiche « Hors ligne », la source MotoGP ne répond pas et le site affiche la copie de secours.
+
+**Conseil :** branche un domaine perso (*Settings → Domains & Routes*). Le cache partagé de Cloudflare n'est actif que sur un domaine perso. Sur `workers.dev`, le Worker utilise sa propre mémoire, ce qui suffit pour un site perso.
 
 ## 🗂️ Structure
 
 ```
 index.html, style.css, app.js     le site
-functions/api/data.js             GET /api/data  → saison + live + fil d'actu
-functions/api/live.js             GET /api/live  → timing en direct
+worker.js                         point d'entrée Cloudflare Workers
+functions/api/*.js                mêmes routes pour Cloudflare Pages
+lib/handlers.js                   GET /api/data et /api/live
 lib/motogp.js                     récupération et mise en forme des données
 lib/cache.js                      cache Cloudflare + dernière version valide (24 h)
 data/data.json                    copie de secours (classement final 2026 + calendrier 2027)
 scripts/update.mjs                rafraîchit la copie de secours à la main
 .github/workflows/update.yml      rafraîchit la copie de secours (bouton manuel)
-wrangler.toml, _headers, _redirects   configuration Cloudflare
+wrangler.toml, .assetsignore, _headers   configuration Cloudflare
 ```
 
 ## 🧪 Tester en local
 
 ```bash
-npx wrangler pages dev .
+npx wrangler dev
 ```
 
 Puis ouvre http://localhost:8788. Les fonctions `/api/*` tournent comme sur Cloudflare.

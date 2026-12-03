@@ -1,4 +1,10 @@
-# Configuration Cloudflare Pages (lue automatiquement au déploiement)
+# Configuration Cloudflare Workers (déploiement : npx wrangler deploy)
 name = "moto-live"
-pages_build_output_dir = "."
+main = "worker.js"
 compatibility_date = "2026-11-01"
+
+# Les fichiers du site (index.html, style.css, app.js…) sont servis
+# comme "static assets". La liste des fichiers exclus est dans .assetsignore
+[assets]
+directory = "."
+binding = "ASSETS"
