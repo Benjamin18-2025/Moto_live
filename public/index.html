@@ -7,12 +7,13 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MotoLive" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="assets/icon-180.png" />
+  <link rel="manifest" href="manifest.webmanifest?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
   <title>MOTO//LIVE — Championnat du monde MotoGP en direct</title>
   <meta name="description" content="Classements, résultats, calendrier et live timing MotoGP, Moto2 et Moto3 — mis à jour automatiquement." />
   <meta name="theme-color" content="#0a0a0c" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -149,10 +150,9 @@
     <!-- RÉSULTATS DES GP PASSÉS -->
     <section class="card results-card" data-view="results">
       <div class="card-head">
-        <h2>Résultats des Grands Prix</h2>
+        <h2>Derniers Grands Prix</h2>
         <label class="season-pick"><span>Saison</span><select id="seasonSel" aria-label="Choisir la saison"></select></label>
       </div>
-      <div class="res-summary" id="resSummary"></div>
       <div class="results" id="results"><div class="empty">Chargement des Grands Prix…</div></div>
     </section>
 

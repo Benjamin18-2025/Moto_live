@@ -1,8 +1,8 @@
 // Service worker MOTO//LIVE : rend l'appli installable et ouvrable hors réseau.
 // - fichiers du site : réseau d'abord, cache en secours
 // - /api/* : jamais mis en cache ici (toujours du direct)
-const CACHE = "moto-live-v1";
-const SHELL = ["./", "index.html", "style.css", "app.js", "data/data.json", "manifest.webmanifest", "assets/favicon.svg", "assets/icon-192.png"];
+const CACHE = "moto-live-v3";
+const SHELL = ["./", "index.html", "style.css", "app.js", "data/data.json", "manifest.webmanifest", "assets/favicon-32.png", "assets/icon-192.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

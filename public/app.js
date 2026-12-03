@@ -483,7 +483,7 @@
     if (f.id && state.view !== "feed" && innerWidth <= 760) { state.unread++; updateBadge(); }
     setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), 450); }, 7000);
     if (store.get("notif") === "1" && "Notification" in window && Notification.permission === "granted") {
-      try { new Notification(f.title, { body: f.text || "", icon: "assets/favicon.svg", tag: f.id }); } catch {}
+      try { new Notification(f.title, { body: f.text || "", icon: "assets/icon-192.png", tag: f.id }); } catch {}
     }
   }
   function setupNotif() {
@@ -556,14 +556,15 @@
   function renderResults() {
     const box = $("#results");
     if (!box) return;
-    if (R.error) { box.innerHTML = `<div class="empty">${esc(R.error)}</div>`; $("#resSummary").innerHTML = ""; return; }
+    if (R.error) { box.innerHTML = `<div class="empty">${esc(R.error)}</div>`; return; }
     if (!R.season) return;
     const sel = $("#seasonSel");
     const opts = R.season.years.slice(0, 25).map((y) => `<option value="${y}" ${y === R.year ? "selected" : ""}>${y}</option>`).join("");
     if (sel.innerHTML !== opts) sel.innerHTML = opts;
-    if (!R.season.categories[state.cat]) { box.innerHTML = `<div class="empty">Pas de catégorie ${esc(state.cat)} en ${R.year}.</div>`; $("#resSummary").innerHTML = ""; return; }
-    const evs = R.season.events.filter((e) => e.finished).reverse();
-    if (!evs.length) { box.innerHTML = `<div class="empty">Aucun Grand Prix disputé en ${R.year} pour l'instant.</div>`; $("#resSummary").innerHTML = ""; return; }
+    if (!R.season.categories[state.cat]) { box.innerHTML = `<div class="empty">Pas de catégorie ${esc(state.cat)} en ${R.year}.</div>`; return; }
+    const MAX_GP = 5; // seulement les 5 derniers GP, pour alléger
+    const evs = R.season.events.filter((e) => e.finished).reverse().slice(0, MAX_GP);
+    if (!evs.length) { box.innerHTML = `<div class="empty">Aucun Grand Prix disputé en ${R.year} pour l'instant.</div>`; return; }
     const f = (x) => { const d = new Date(x); return isNaN(d) ? "" : " · " + d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }); };
     box.innerHTML = evs.map((e, i) => `
       <article class="ev ${R.open.has(evKey(e.id)) ? "open" : ""}" data-id="${esc(e.id)}" style="animation-delay:${Math.min(i, 10) * 35}ms">
@@ -576,7 +577,6 @@
         </button>
         <div class="ev-body">${R.open.has(evKey(e.id)) ? bodyHTML(e.id) : ""}</div>
       </article>`).join("");
-    renderSummary();
     // chargement progressif des vainqueurs
     R.io?.disconnect();
     R.io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { R.io.unobserve(en.target); fetchEvent(en.target.dataset.id); } }), { rootMargin: "300px" });
@@ -615,20 +615,6 @@
       ${cur === "qualifying" ? `<div class="res-note">Grille de départ · temps de la dernière séance qualificative</div>` : ""}`;
   }
 
-  function renderSummary() {
-    const wins = {};
-    let done = 0;
-    for (const e of R.season.events.filter((x) => x.finished)) {
-      const w = R.cache.get(evKey(e.id))?.sessions?.race?.rows?.[0];
-      if (w) { wins[w.name] = (wins[w.name] || 0) + 1; done++; }
-    }
-    const top = Object.entries(wins).sort((a, b) => b[1] - a[1]);
-    const total = R.season.events.filter((x) => x.finished).length;
-    $("#resSummary").innerHTML = `<span class="chip">🏁 <b>${total}</b> GP disputés</span>` +
-      (top.length ? `<span class="chip">👥 <b>${top.length}</b> vainqueurs différents${done < total ? "…" : ""}</span>` : "") +
-      top.slice(0, 4).map(([n, c], i) => `<span class="chip ${i === 0 ? "lead" : ""}">🏆 ${esc(splitName(n).last)} <b>${c}</b></span>`).join("");
-  }
-
   function fetchEvent(id) {
     const k = evKey(id);
     if (R.cache.has(k) || R.pending.has(k)) return R.pending.get(k);
@@ -655,7 +641,6 @@
     const el = $(`.ev[data-id="${CSS.escape(id)}"]`); if (!el) return;
     $(".ev-w", el).innerHTML = winnerHTML(id);
     if (el.classList.contains("open")) $(".ev-body", el).innerHTML = bodyHTML(id);
-    renderSummary();
   }
 
   function setupResults() {
