@@ -3,6 +3,8 @@ name: Donnees MotoGP (secours)
 # Récupère les données MotoGP depuis les serveurs de GitHub et les dépose
 # dans la branche "data". Le Worker Cloudflare les lit si la source MotoGP
 # refuse ses requêtes directes. La branche "main" n'est jamais modifiée.
+# Aucune action externe (checkout, setup-node…) : uniquement git et Node,
+# déjà installés sur les machines GitHub.
 on:
   schedule:
     - cron: "*/10 * * * *"
@@ -19,20 +21,21 @@ jobs:
   data:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    env:
+      REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
+      - name: Recuperer le code
+        run: git clone -q --depth 1 --branch "${{ github.ref_name }}" "$REPO_URL" repo
 
       - name: Recuperer la branche data existante
         run: |
-          git clone --depth 1 --branch data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out || mkdir -p out
+          git clone -q --depth 1 --branch data "$REPO_URL" out 2>/dev/null || mkdir -p out
           rm -rf out/.git
 
       - name: Generer les donnees
-        run: node scripts/build-data.mjs out
+        run: |
+          node --version
+          node repo/scripts/build-data.mjs out
 
       - name: Publier sur la branche data
         if: always()
@@ -44,5 +47,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "Donnees $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+          git push -q -f "$REPO_URL" data
           echo "Branche data mise a jour"
